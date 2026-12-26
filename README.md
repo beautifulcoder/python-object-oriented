@@ -4,6 +4,36 @@
 # Python-Object-Oriented-Programming---4th-edition
 Code Repository for Python Object-Oriented Programming - 4th edition, Published by Packt
 
+## Python 3.14 on Windows
+
+Create a virtual environment and install the dependencies for the chapter
+you want to run:
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r ch_04\requirements.txt
+```
+
+Replace `ch_04` with the chapter you are studying. Chapter 1 has no
+requirements file. To run a chapter's pytest tests, also install `pytest`
+and run it from that chapter's directory with its `src` directory on
+`PYTHONPATH`.
+
+```powershell
+python -m pip install pytest
+Set-Location ch_04
+$env:PYTHONPATH = "$PWD\src"
+python -m pytest
+```
+
+The original tox configurations also run doctests and type checks. Some
+reference documentation files absent from this checkout, and some examples
+fail current mypy checks. The complete legacy tox suite is not yet working
+on Python 3.14.
+
+## Original Conda setup
+
 The case study relies on a number of external packages. 
 It's often best to start with a tool like `conda`
 to build virtual environments and download packages. 
@@ -60,7 +90,7 @@ from **conda**, and then add PIP packages.
 
 Your versions may be slightly newer than the ones used by the author.
 
-## Multiple Python Version Setup
+## Original Multiple Python Version Setup (Legacy)
 
 The full test suite requires multiple versions of Python and the tox utility.
 
@@ -79,7 +109,7 @@ For Windows, only, edit the `python3.8.bat` file to point to
 this environment's executables. Generally, the name supplied will
 be correct.
 
-## Running the Test Suite
+## Original Test Suite Instructions (Legacy)
 
 The test suite requires tox and Python 3.8 (see above for additional installs.)
 
