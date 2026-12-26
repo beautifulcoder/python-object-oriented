@@ -30,7 +30,7 @@ def mock_urlopen(monkeypatch):
 def mock_httpx_client(httpx_mock):
     httpx_mock.add_response(
         method="GET",
-        data="""Heading\n...Advisory...\n.DAY...details.\n"""
+        text="""Heading\n...Advisory...\n.DAY...details.\n"""
     )
     return httpx_mock
 

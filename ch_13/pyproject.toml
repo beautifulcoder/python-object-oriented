@@ -17,7 +17,7 @@ file = "LICENSE.txt"
 [tool.tox]
 legacy_tox_ini = """
 [tox]
-minversion = 3.4.0
+minversion = 4.0
 skipsdist = True
 envlist = testenv
 
@@ -25,9 +25,8 @@ envlist = testenv
 deps =
   -rrequirements.txt
   black
-  pytest==6.2.4
-  tox==3.20.0
-  mypy==0.812
+  pytest>=9.0
+  mypy>=1.18
 setenv =
   PYTHONPATH = {toxinidir}/src
 commands =
@@ -42,13 +41,13 @@ commands =
   python -m doctest --option ELLIPSIS docs/case_study_13.md
   python -m doctest --option ELLIPSIS bonus/vigenere_cipher.py
   python -m pytest --log-cli-level=INFO
-  mypy --strict --show-error-codes --python-version 3.9 tests src
+  mypy --strict --show-error-codes --python-version 3.14 tests src
 
 [testenv:coverage]
 deps =
   -rrequirements.txt
-  pytest==6.2.4
-  coverage==5.4
+  pytest>=9.0
+  coverage>=7.10
 commands =
   coverage run --omit='.tox/*' -m pytest tests/test_coverage.py
   coverage report

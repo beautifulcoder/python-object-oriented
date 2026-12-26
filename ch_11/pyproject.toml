@@ -14,16 +14,15 @@ authors = [
 [tool.tox]
 legacy_tox_ini = """
 [tox]
-minversion = 3.4.0
+minversion = 4.0
 skipsdist = True
 
 [testenv]
 deps =
   -rrequirements.txt
   black
-  pytest==6.2.4
-  tox==3.20.0
-  mypy==0.812
+  pytest>=9.0
+  mypy>=1.18
 setenv =
   PYTHONPATH = {toxinidir}/src
   PYTHONHASHSEED = 0

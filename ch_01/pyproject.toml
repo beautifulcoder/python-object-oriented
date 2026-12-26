@@ -15,12 +15,12 @@ authors = [
 legacy_tox_ini = """
 [tox]
 description = "No real tests in this chapter."
-minversion = 3.20.0
+minversion = 4.0
 skipsdist = True
 
 [testenv]
 deps =
-  pytest==6.2.4
-  mypy==0.812
+  pytest>=9.0
+  mypy>=1.18
 
 """
