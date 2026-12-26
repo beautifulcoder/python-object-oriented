@@ -79,8 +79,8 @@ class User:
         self.password = werkzeug.security.generate_password_hash(plain_text)
 
     def valid_password(self, plain_text: str) -> bool:
-        return werkzeug.security.check_password_hash(
-            self.password or "md5$$", plain_text
+        return bool(self.password) and werkzeug.security.check_password_hash(
+            self.password, plain_text
         )
 
     def __repr__(self) -> str:

@@ -8,6 +8,10 @@ import csv
 from pathlib import Path
 from pytest import *
 import classifier
+from werkzeug.security import generate_password_hash
+
+NORIKO_PASSWORD = generate_password_hash("Hunter2")
+EMMA_PASSWORD = generate_password_hash("example")
 
 
 @fixture(scope="module")
@@ -18,14 +22,14 @@ def app_client():
                 email='noriko@example.com',
                 real_name='Noriko K. L.',
                 role=classifier.Role.BOTANIST,
-                password='md5$H5W30kno$10a2327b2fce08c1ad0f65a12d40552f'
+                password=NORIKO_PASSWORD
             ),
         classifier.User(
             username='emma',
             email='emma@example.com',
             real_name='Emma K.',
             role=classifier.Role.RESEARCHER,
-            password='md5$F8ZVxsuE$ebf71d15067ed7c887c0408550b671e2'
+            password=EMMA_PASSWORD
         )
     ]
     with classifier.app.app_context():
@@ -47,14 +51,14 @@ def test_health_check(app_client):
             {
                 'email': 'noriko@example.com',
                 'role': 'botanist',
-                'password': 'md5$H5W30kno$10a2327b2fce08c1ad0f65a12d40552f',
+                'password': NORIKO_PASSWORD,
                 'real_name': 'Noriko K. L.',
                 'username': 'noriko'
              },
             {
                 'email': 'emma@example.com',
                 'role': 'researcher',
-                'password': 'md5$F8ZVxsuE$ebf71d15067ed7c887c0408550b671e2',
+                'password': EMMA_PASSWORD,
                 'real_name': 'Emma K.',
                 'username': 'emma'
 

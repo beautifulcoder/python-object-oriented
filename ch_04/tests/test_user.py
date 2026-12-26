@@ -32,6 +32,11 @@ def test_user(user_noriko):
     assert user_noriko.role != Role.RESEARCHER
 
 
+def test_user_without_password(user_noriko):
+    user_noriko.password = None
+    assert not user_noriko.is_valid_password("anything")
+
+
 @fixture
 def user_database(tmp_path, user_noriko):
     with classifier.app.app_context():
