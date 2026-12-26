@@ -5,7 +5,6 @@ Chapter 14.  Concurrency
 """
 from __future__ import annotations
 import asyncio
-import collections
 import random
 from typing import List, DefaultDict, Iterator
 

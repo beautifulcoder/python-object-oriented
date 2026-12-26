@@ -21,7 +21,7 @@ def child() -> None:
 
 def parent() -> None:
     child_process = Popen(
-        ["python", "src/demo_signals.py", "child"],
+        ["python", "demo_signals.py", "child"],
         shell=False,
     )
     print(f"Child: {child_process.poll()}")
