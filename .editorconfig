@@ -5,6 +5,15 @@ charset = utf-8
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.js]
-indent_size = 2
+[*.py]
 indent_style = space
+indent_size = 4
+max_line_length = 79
+
+[*.toml]
+indent_style = space
+indent_size = 2
+
+[*.{json,ipynb}]
+indent_style = space
+indent_size = 2
