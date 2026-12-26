@@ -4,7 +4,8 @@ Python 3 Object-Oriented Programming
 Chapter 14.  Concurrency
 """
 from pathlib import Path
-from PIL import Image
+from concurrent.futures import ThreadPoolExecutor
+from PIL import Image, ImageDraw
 from pytest import *
 from unittest.mock import AsyncMock, Mock, call
 import image_compressor
@@ -41,12 +42,15 @@ def test_compress_decompress(pattern):
 
 
 def test_image_compress_decompress():
-    bricks_path = Path.cwd() / "images" / "bricks.bmp"
-    bricks_image = Image.open(bricks_path)
+    bricks_image = Image.new("1", (200, 200), color="white")
+    draw = ImageDraw.Draw(bricks_image)
+    draw.rectangle([(0, 0), (100, 100)], fill="black")
+    draw.rectangle([(136, 136), (200, 200)], fill="black")
     width, height = bricks_image.size
-    bricks_rle = image_compressor.image_to_rle(bricks_image)
+    with ThreadPoolExecutor() as workers:
+        bricks_rle = image_compressor.image_to_rle(bricks_image, workers)
     new_bricks_image = image_compressor.rle_to_image(width, height, bricks_rle)
-    assert new_bricks_image.getdata() == new_bricks_image.getdata()
+    assert new_bricks_image.tobytes() == bricks_image.convert("L").tobytes()
     assert len(bricks_rle) == 928
     assert len(bricks_image.getdata()) == 40_000
     assert len(new_bricks_image.getdata()) == 40_000

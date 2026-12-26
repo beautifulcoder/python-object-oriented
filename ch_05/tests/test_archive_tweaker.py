@@ -9,15 +9,18 @@ import archive_tweaker
 import zipfile
 
 @fixture
-def zip_data(tmp_path):
+def zip_data(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
     test_file = tmp_path/"test.zip"
     with zipfile.ZipFile(test_file, "w") as output:
         for i in range(3):
             path_md = Path(f"ch_{i}")/"docs"/f"ch_{i}.md"
             path_other = Path(f"ch_{i}")/"docs"/f"ch_{i}.other"
-            output.writestr(str(path_md), "sample data with xyzzy in it\n")
-            output.writestr(str(path_other), "sample data with xyzzy in it\n")
-        output.write(Path("docs") / "IMG_3421.png", Path("ch_05") / "docs" / "IMG_3421.png")
+            output.writestr(path_md.as_posix(), "sample data with xyzzy in it\n")
+            output.writestr(path_other.as_posix(), "sample data with xyzzy in it\n")
+        image_data = BytesIO()
+        Image.new("RGB", (20, 30), "white").save(image_data, format="PNG")
+        output.writestr("ch_05/docs/IMG_3421.png", image_data.getvalue())
     return test_file
 
 def test_zip_replace(zip_data):
