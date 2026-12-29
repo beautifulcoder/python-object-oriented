@@ -6,5 +6,7 @@
 - `memories\chapter-02.md`: Chapter 2 validation results and findings.
 - `memories\chapter-03.md`: Chapter 3 inheritance, protocols, and validation
   findings.
+- `memories\chapter-04.md`: Chapter 4 exception handling, validation, and
+  case-study findings.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
   for running examples.
