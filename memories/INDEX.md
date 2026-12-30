@@ -8,5 +8,9 @@
   findings.
 - `memories\chapter-04.md`: Chapter 4 exception handling, validation, and
   case-study findings.
+- `memories\chapter-05.md`: Chapter 5 object vs. function choices, properties,
+  classifier model, archive processors, validation, and test findings.
+- `memories\test-artifacts.md`: Locations and cleanup notes for test-generated
+  artifacts across chapters, including chapter 5 archive-tweaker ZIP files.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
   for running examples.
