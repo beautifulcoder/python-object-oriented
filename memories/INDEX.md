@@ -14,6 +14,8 @@
   overloading, mapping examples, compatibility, validation, and test findings.
 - `memories\chapter-07.md`: Chapter 7 dataclass/NamedTuple/queue examples,
   validation, and findings.
+- `memories\chapter-08.md`: Chapter 8 context managers, functional examples,
+  validation, and findings.
 - `memories\test-artifacts.md`: Locations and cleanup notes for test-generated
   artifacts across chapters, including chapter 5 archive-tweaker ZIP files.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
