@@ -16,6 +16,8 @@
   validation, and findings.
 - `memories\chapter-08.md`: Chapter 8 context managers, functional examples,
   validation, and findings.
+- `memories\chapter-09.md`: Chapter 9 string matching, serialization, readers,
+  Flask auth, validation, and findings.
 - `memories\test-artifacts.md`: Locations and cleanup notes for test-generated
   artifacts across chapters, including chapter 5 archive-tweaker ZIP files.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
