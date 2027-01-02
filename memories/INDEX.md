@@ -22,6 +22,8 @@
   k-NN implementations, validation, and findings.
 - `memories\chapter-11.md`: Chapter 11 common design patterns, pattern
   examples, validation, and findings.
+- `memories\chapter-12.md`: Chapter 12 advanced design patterns, compatibility
+  issues, validation, and findings.
 - `memories\test-artifacts.md`: Locations and cleanup notes for test-generated
   artifacts across chapters, including chapter 5 archive-tweaker ZIP files.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
