@@ -20,6 +20,8 @@
   Flask auth, validation, and findings.
 - `memories\chapter-10.md`: Chapter 10 iterator protocol, lazy log pipelines,
   k-NN implementations, validation, and findings.
+- `memories\chapter-11.md`: Chapter 11 common design patterns, pattern
+  examples, validation, and findings.
 - `memories\test-artifacts.md`: Locations and cleanup notes for test-generated
   artifacts across chapters, including chapter 5 archive-tweaker ZIP files.
 - `memories\virtual-environments.md`: Mandatory virtual-environment requirement
